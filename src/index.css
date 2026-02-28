@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cobalt-dark: #0a0b1e;
+  --color-cobalt-light: #161b33;
+  --color-purple-deep: #2d0b5a;
+  --color-cyan-neon: #00f2ff;
+  --color-purple-neon: #bc13fe;
+  
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-cobalt-dark text-slate-200 selection:bg-cyan-neon/30;
+  }
+}
+
+.glass {
+  @apply bg-white/5 backdrop-blur-lg border border-white/10;
+}
+
+.neon-border-cyan {
+  @apply border-cyan-neon/50 shadow-[0_0_15px_rgba(0,242,255,0.3)];
+}
+
+.neon-border-purple {
+  @apply border-purple-neon/50 shadow-[0_0_15px_rgba(188,19,254,0.3)];
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-neon to-purple-neon;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
